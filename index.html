@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+  <!-- Chunky marker/handwriting font similar to Gorilla Tag's brush style -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-green: #145e14;
+      --card-green: #0f4c0f;
+      --border-green: #093509;
+      --paw-green: #0a3c0a;
+      --pink-accent: #ff2eb8;
+      --yellow-news: #ffbe0b;
+      --text-light: #eaffea;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-green);
+      color: var(--text-light);
+      font-family: 'Permanent Marker', cursive;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      padding: 24px 32px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Dark Green Gorilla Paw Background Spots */
+    .paw-spot {
+      position: fixed;
+      width: 90px;
+      height: 90px;
+      fill: var(--paw-green);
+      opacity: 0.75;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .paw-1 { top: 18%; left: 10%; transform: rotate(-25deg); }
+    .paw-2 { top: 10%; right: 16%; transform: rotate(20deg) scale(0.85); }
+    .paw-3 { top: 56%; left: 37%; transform: rotate(-15deg) scale(0.95); }
+    .paw-4 { bottom: 10%; left: 50%; transform: rotate(30deg) scale(1.1); }
+    .paw-5 { bottom: 16%; right: 18%; transform: rotate(-35deg) scale(0.9); }
+
+    /* Top Bar */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 10;
+      margin-bottom: 40px;
+    }
+
+    .top-left-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .pill-box {
+      background-color: var(--card-green);
+      border: 3px solid var(--border-green);
+      border-radius: 50px;
+      padding: 10px 26px;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 0 var(--border-green);
+    }
+
+    #uk-clock {
+      color: #a8f0a8;
+    }
+
+    #today-date {
+      color: var(--pink-accent);
+      text-shadow: 1px 1px 0 #4d0033;
+    }
+
+    /* Hamburger & Dropdown Menu */
+    .menu-wrapper {
+      position: relative;
+    }
+
+    .hamburger-btn {
+      background-color: var(--card-green);
+      border: 3px solid var(--border-green);
+      border-radius: 14px;
+      width: 54px;
+      height: 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--border-green);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .hamburger-btn:hover {
+      background-color: #176b17;
+      transform: translateY(-2px);
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 28px;
+      height: 4px;
+      background-color: var(--text-light);
+      border-radius: 4px;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 66px;
+      right: 0;
+      background-color: var(--card-green);
+      border: 3px solid var(--border-green);
+      border-radius: 18px;
+      padding: 12px;
+      min-width: 190px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 20;
+    }
+
+    .dropdown-menu.open {
+      display: flex;
+    }
+
+    .dropdown-menu a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 1.35rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .dropdown-menu a:hover {
+      background-color: var(--bg-green);
+      color: var(--yellow-news);
+    }
+
+    /* Main Content Layout (3 Columns matching sketch) */
+    main {
+      position: relative;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr 1fr;
+      gap: 32px;
+      align-items: center;
+      flex: 1;
+      max-width: 1250px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: rgba(15, 76, 15, 0.85);
+      border: 3px solid var(--border-green);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 6px 0 var(--border-green);
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Left Card: Yellow News */
+    .news-card {
+      min-height: 310px;
+    }
+
+    .news-title {
+      color: var(--yellow-news);
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      border-bottom: 2px dashed rgba(255, 190, 11, 0.4);
+      padding-bottom: 6px;
+    }
+
+    #news-content {
+      color: var(--yellow-news);
+      font-size: 1.35rem;
+      line-height: 1.5;
+    }
+
+    .no-news {
+      opacity: 0.85;
+      text-align: center;
+      margin: auto 0;
+    }
+
+    /* Center Card: Video Player (Replaces black section in sketch) */
+    .video-card {
+      min-height: 280px;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-card video {
+      width: 100%;
+      max-height: 320px;
+      border-radius: 12px;
+      border: 3px solid var(--border-green);
+      background-color: #051f05;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Right Card: Navigation Box (Socials, News, Home, Reviews) */
+    .nav-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .nav-card a {
+      color: #a8f0a8;
+      text-decoration: none;
+      font-size: 1.6rem;
+      padding: 6px 12px;
+      border-radius: 10px;
+      transition: transform 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-card a:hover {
+      color: var(--yellow-news);
+      background-color: rgba(9, 53, 9, 0.6);
+      transform: translateX(6px);
+    }
+
+    /* Responsive adjustments for smaller screens */
+    @media (max-width: 850px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      .news-card, .video-card, .card {
+        min-height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reusable SVG Gorilla Paw Definition -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <symbol id="gorilla-paw" viewBox="0 0 100 100">
+        <!-- Main Palm Pad -->
+        <path d="M26 62 C22 48, 36 42, 50 42 C64 42, 78 48, 74 62 C71 74, 62 82, 50 82 C38 82, 29 74, 26 62 Z" />
+        <!-- Thumb Pad -->
+        <ellipse cx="18" cy="48" rx="7" ry="11" transform="rotate(-30 18 48)" />
+        <!-- Four Finger Pads -->
+        <ellipse cx="31" cy="27" rx="6.5" ry="11" transform="rotate(-15 31 27)" />
+        <ellipse cx="45" cy="21" rx="6.5" ry="11.5" transform="rotate(-4 45 21)" />
+        <ellipse cx="59" cy="22" rx="6.5" ry="11.5" transform="rotate(8 59 22)" />
+        <ellipse cx="72" cy="29" rx="6.5" ry="10.5" transform="rotate(20 72 29)" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Scattered Dark Green Gorilla Paw Spots -->
+  <svg class="paw-spot paw-1"><use href="#gorilla-paw"></use></svg>
+  <svg class="paw-spot paw-2"><use href="#gorilla-paw"></use></svg>
+  <svg class="paw-spot paw-3"><use href="#gorilla-paw"></use></svg>
+  <svg class="paw-spot paw-4"><use href="#gorilla-paw"></use></svg>
+  <svg class="paw-spot paw-5"><use href="#gorilla-paw"></use></svg>
+
+  <!-- Top Header -->
+  <header>
+    <div class="top-left-group">
+      <!-- Live UK 12-hour Clock -->
+      <div class="pill-box" id="uk-clock">--:-- --</div>
+      <!-- Pink Today's Date -->
+      <div class="pill-box" id="today-date">Loading date...</div>
+    </div>
+
+    <!-- Top Right Menu Icon + Dropdown -->
+    <div class="menu-wrapper">
+      <button class="hamburger-btn" id="menu-toggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="dropdown-menu" id="dropdown-menu">
+        <a href="socials.html">Socials</a>
+        <a href="news.html">News</a>
+        <a href="index.html">Home</a>
+        <a href="reviews.html">Reviews</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main 3-Box Layout -->
+  <main>
+    <!-- Left Box: Yellow News -->
+    <section class="card news-card">
+      <div class="news-title">LATEST NEWS</div>
+      <div id="news-content"></div>
+    </section>
+
+    <!-- Center Box: Uploadable Video Player -->
+    <section class="card video-card">
+      <!-- Upload your video to GitHub and name it "video.mp4" (or update the src below) -->
+      <video controls playsinline preload="metadata">
+        <source src="video.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </section>
+
+    <!-- Right Box: Quick Links -->
+    <nav class="card nav-card">
+      <a href="socials.html">Socials</a>
+      <a href="news.html">News</a>
+      <a href="index.html">Home</a>
+      <a href="reviews.html">Reviews</a>
+    </nav>
+  </main>
+
+  <script>
+    // ==========================================
+    // 1. EDIT YOUR NEWS HERE
+    // Leave empty ("") to show "No news available at the moment"
+    // ==========================================
+    const latestNews = ""; 
+    // Example with news:
+    // const latestNews = "New update dropping this Friday! Stay tuned.";
+
+    const newsContainer = document.getElementById("news-content");
+    if (latestNews.trim() === "") {
+      newsContainer.textContent = "No news available at the moment";
+      newsContainer.classList.add("no-news");
+    } else {
+      newsContainer.textContent = latestNews;
+    }
+
+    // ==========================================
+    // 2. LIVE UK TIME (12-HOUR, NO MILITARY) & DATE
+    // ==========================================
+    function updateUKDateTime() {
+      const now = new Date();
+
+      const timeOptions = {
