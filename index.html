@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
-
   <style>
     :root {
       --bg-green: #145e14;
@@ -90,7 +89,6 @@
       text-shadow: 1px 1px 0 #4d0033;
     }
 
-    /* Menu Wrapper Positioned Under Top-Right Button */
     .menu-wrapper {
       position: relative;
     }
@@ -135,7 +133,6 @@
       transform: translateY(-10px) rotate(-45deg);
     }
 
-    /* Tall Dark Green Sidebar Directly Under the 3-Line Button */
     .sidebar-menu {
       position: absolute;
       top: 68px;
@@ -156,10 +153,7 @@
       transform-origin: top right;
       pointer-events: none;
       visibility: hidden;
-      transition:
-        opacity 0.28s ease,
-        transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
-        visibility 0.28s ease;
+      transition: opacity 0.28s ease, transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0.28s ease;
     }
 
     .sidebar-menu.open {
@@ -181,10 +175,7 @@
       border-radius: 8px;
       opacity: 0;
       transform: translateX(14px);
-      transition:
-        transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
-        opacity 0.25s ease,
-        color 0.15s ease;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease, color 0.15s ease;
     }
 
     .sidebar-menu.open a {
@@ -203,7 +194,6 @@
       transition-delay: 0s;
     }
 
-    /* Main Content Layout (News Left + Video Center/Right) */
     main {
       position: relative;
       z-index: 5;
@@ -288,15 +278,7 @@
   <svg width="0" height="0" style="position:absolute;">
     <defs>
       <symbol id="gorilla-hand" viewBox="0 0 110 125">
-        <path d="M 38 118
-                 C 15 117, 5 95, 8 68
-                 C 3 56, 1 43, 6 39
-                 C 12 35, 22 46, 28 53
-                 C 36 33, 52 7, 62 6
-                 C 71 6, 71 19, 58 51
-                 C 72 30, 89 15, 97 19
-                 C 105 24, 96 42, 79 67
-                 C 82 88, 66 119, 38 118 Z" />
+        <path d="M 38 118 C 15 117, 5 95, 8 68 C 3 56, 1 43, 6 39 C 12 35, 22 46, 28 53 C 36 33, 52 7, 62 6 C 71 6, 71 19, 58 51 C 72 30, 89 15, 97 19 C 105 24, 96 42, 79 67 C 82 88, 66 119, 38 118 Z" />
       </symbol>
     </defs>
   </svg>
@@ -356,7 +338,6 @@
 
     function updateUKDateTime() {
       const now = new Date();
-
       const ukTime = new Intl.DateTimeFormat("en-GB", {
         timeZone: "Europe/London",
         hour: "numeric",
@@ -372,3 +353,15 @@
         month: "short",
         year: "numeric"
       }).format(now);
+      document.getElementById("today-date").textContent = ukDate;
+    }
+
+    updateUKDateTime();
+    setInterval(updateUKDateTime, 1000);
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const sidebarMenu = document.getElementById("sidebar-menu");
+
+    menuToggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      const isOpen = sidebarMenu.classList.toggle("open");
