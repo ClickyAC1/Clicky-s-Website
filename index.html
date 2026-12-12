@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Home</title>
-  <!-- Chunky marker/handwriting font similar to Gorilla Tag's brush style -->
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -38,7 +37,6 @@
       flex-direction: column;
     }
 
-    /* Dark Green Gorilla Tag Hand Background Spots */
     .paw-spot {
       position: fixed;
       width: 110px;
@@ -55,7 +53,6 @@
     .paw-4 { bottom: 8%; left: 50%; transform: rotate(28deg) scale(1.08); }
     .paw-5 { bottom: 15%; right: 17%; transform: rotate(-30deg) scale(0.9); }
 
-    /* Top Bar */
     header {
       display: flex;
       align-items: center;
@@ -91,7 +88,6 @@
       text-shadow: 1px 1px 0 #4d0033;
     }
 
-    /* Hamburger Button with Morph Animation */
     .hamburger-btn {
       background-color: var(--card-green);
       border: 3px solid var(--border-green);
@@ -132,7 +128,6 @@
       transform: translateY(-10px) rotate(-45deg);
     }
 
-    /* Main Content Layout (3 Columns) */
     main {
       position: relative;
       z-index: 5;
@@ -157,7 +152,6 @@
       flex-direction: column;
     }
 
-    /* Left Card: Yellow News (Title pinned at top) */
     .news-card {
       min-height: 310px;
       justify-content: flex-start;
@@ -188,7 +182,6 @@
       align-items: center;
     }
 
-    /* Center Card: Video Player */
     .video-card {
       min-height: 290px;
       padding: 16px;
@@ -206,7 +199,6 @@
       object-fit: cover;
     }
 
-    /* Right Card: Animated Menu Box (Hidden until 3 lines clicked) */
     .nav-card {
       justify-content: center;
       gap: 12px;
@@ -247,7 +239,6 @@
       transform: translateX(0);
     }
 
-    /* Staggered pop-in for each menu link */
     .nav-card.open a:nth-child(1) { transition-delay: 0.05s; }
     .nav-card.open a:nth-child(2) { transition-delay: 0.11s; }
     .nav-card.open a:nth-child(3) { transition-delay: 0.17s; }
@@ -260,7 +251,6 @@
       transition-delay: 0s;
     }
 
-    /* Responsive adjustments for smaller screens */
     @media (max-width: 850px) {
       main {
         grid-template-columns: 1fr;
@@ -273,7 +263,6 @@
 </head>
 <body>
 
-  <!-- Custom SVG Gorilla Tag 3-Fingered Mitten Hand -->
   <svg width="0" height="0" style="position:absolute;">
     <defs>
       <symbol id="gorilla-hand" viewBox="0 0 110 125">
@@ -290,23 +279,18 @@
     </defs>
   </svg>
 
-  <!-- Scattered Dark Green Gorilla Tag Hands -->
   <svg class="paw-spot paw-1"><use href="#gorilla-hand"></use></svg>
   <svg class="paw-spot paw-2"><use href="#gorilla-hand"></use></svg>
   <svg class="paw-spot paw-3"><use href="#gorilla-hand"></use></svg>
   <svg class="paw-spot paw-4"><use href="#gorilla-hand"></use></svg>
   <svg class="paw-spot paw-5"><use href="#gorilla-hand"></use></svg>
 
-  <!-- Top Header -->
   <header>
     <div class="top-left-group">
-      <!-- Live UK 12-hour Clock -->
       <div class="pill-box" id="uk-clock">--:-- --</div>
-      <!-- Pink Today's Date -->
       <div class="pill-box" id="today-date">Loading date...</div>
     </div>
 
-    <!-- Top Right 3-Line Menu Button -->
     <button class="hamburger-btn" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
       <span></span>
       <span></span>
@@ -314,15 +298,12 @@
     </button>
   </header>
 
-  <!-- Main 3-Box Layout -->
   <main>
-    <!-- Left Box: Yellow News -->
     <section class="card news-card">
       <div class="news-title">LATEST NEWS</div>
       <div id="news-content"></div>
     </section>
 
-    <!-- Center Box: Uploadable Video Player -->
     <section class="card video-card">
       <video controls playsinline preload="metadata">
         <source src="video.mp4" type="video/mp4" />
@@ -330,7 +311,6 @@
       </video>
     </section>
 
-    <!-- Right Box: Animated Navigation Card (Opens when 3 lines clicked) -->
     <nav class="card nav-card" id="nav-card">
       <a href="socials.html">Socials</a>
       <a href="news.html">News</a>
@@ -340,10 +320,6 @@
   </main>
 
   <script>
-    // ==========================================
-    // 1. EDIT YOUR NEWS HERE
-    // Leave empty ("") to show "No news available at the moment"
-    // ==========================================
     const latestNews = "";
 
     const newsContainer = document.getElementById("news-content");
@@ -354,13 +330,47 @@
       newsContainer.textContent = latestNews;
     }
 
-    // ==========================================
-    // 2. LIVE UK TIME (12-HOUR, NO MILITARY) & DATE
-    // ==========================================
     function updateUKDateTime() {
       const now = new Date();
 
-      const timeOptions = {
+      const ukTime = new Intl.DateTimeFormat("en-GB", {
         timeZone: "Europe/London",
         hour: "numeric",
         minute: "2-digit",
+        hour12: true
+      }).format(now).toUpperCase();
+      document.getElementById("uk-clock").textContent = ukTime;
+
+      const ukDate = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/London",
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      }).format(now);
+      document.getElementById("today-date").textContent = ukDate;
+    }
+
+    updateUKDateTime();
+    setInterval(updateUKDateTime, 1000);
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navCard = document.getElementById("nav-card");
+
+    menuToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = navCard.classList.toggle("open");
+      menuToggle.classList.toggle("active", isOpen);
+      menuToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!navCard.contains(e.target) && !menuToggle.contains(e.target)) {
+        navCard.classList.remove("open");
+        menuToggle.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  </script>
+</body>
+</html>
