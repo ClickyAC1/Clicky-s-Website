@@ -14,7 +14,7 @@
       --bg-green: #145e14;
       --card-green: #0f4c0f;
       --border-green: #093509;
-      --paw-green: #0a3c0a;
+      --paw-green: #093509;
       --pink-accent: #ff2eb8;
       --yellow-news: #ffbe0b;
       --text-light: #eaffea;
@@ -38,22 +38,22 @@
       flex-direction: column;
     }
 
-    /* Dark Green Gorilla Paw Background Spots */
+    /* Dark Green Gorilla Tag Hand Background Spots */
     .paw-spot {
       position: fixed;
-      width: 90px;
-      height: 90px;
+      width: 110px;
+      height: 125px;
       fill: var(--paw-green);
-      opacity: 0.75;
+      opacity: 0.78;
       pointer-events: none;
       z-index: 0;
     }
 
-    .paw-1 { top: 18%; left: 10%; transform: rotate(-25deg); }
-    .paw-2 { top: 10%; right: 16%; transform: rotate(20deg) scale(0.85); }
-    .paw-3 { top: 56%; left: 37%; transform: rotate(-15deg) scale(0.95); }
-    .paw-4 { bottom: 10%; left: 50%; transform: rotate(30deg) scale(1.1); }
-    .paw-5 { bottom: 16%; right: 18%; transform: rotate(-35deg) scale(0.9); }
+    .paw-1 { top: 17%; left: 9%; transform: rotate(-20deg); }
+    .paw-2 { top: 9%; right: 15%; transform: rotate(22deg) scale(0.85); }
+    .paw-3 { top: 55%; left: 36%; transform: rotate(-12deg) scale(0.95); }
+    .paw-4 { bottom: 8%; left: 50%; transform: rotate(28deg) scale(1.08); }
+    .paw-5 { bottom: 15%; right: 17%; transform: rotate(-30deg) scale(0.9); }
 
     /* Top Bar */
     header {
@@ -210,7 +210,7 @@
       margin: auto 0;
     }
 
-    /* Center Card: Video Player (Replaces black section in sketch) */
+    /* Center Card: Video Player */
     .video-card {
       min-height: 280px;
       padding: 16px;
@@ -263,29 +263,29 @@
 </head>
 <body>
 
-  <!-- Reusable SVG Gorilla Paw Definition -->
+  <!-- Custom SVG Gorilla Tag 3-Fingered Mitten Hand (Matches Reference Image) -->
   <svg width="0" height="0" style="position:absolute;">
     <defs>
-      <symbol id="gorilla-paw" viewBox="0 0 100 100">
-        <!-- Main Palm Pad -->
-        <path d="M26 62 C22 48, 36 42, 50 42 C64 42, 78 48, 74 62 C71 74, 62 82, 50 82 C38 82, 29 74, 26 62 Z" />
-        <!-- Thumb Pad -->
-        <ellipse cx="18" cy="48" rx="7" ry="11" transform="rotate(-30 18 48)" />
-        <!-- Four Finger Pads -->
-        <ellipse cx="31" cy="27" rx="6.5" ry="11" transform="rotate(-15 31 27)" />
-        <ellipse cx="45" cy="21" rx="6.5" ry="11.5" transform="rotate(-4 45 21)" />
-        <ellipse cx="59" cy="22" rx="6.5" ry="11.5" transform="rotate(8 59 22)" />
-        <ellipse cx="72" cy="29" rx="6.5" ry="10.5" transform="rotate(20 72 29)" />
+      <symbol id="gorilla-hand" viewBox="0 0 110 125">
+        <path d="M 38 118
+                 C 15 117, 5 95, 8 68
+                 C 3 56, 1 43, 6 39
+                 C 12 35, 22 46, 28 53
+                 C 36 33, 52 7, 62 6
+                 C 71 6, 71 19, 58 51
+                 C 72 30, 89 15, 97 19
+                 C 105 24, 96 42, 79 67
+                 C 82 88, 66 119, 38 118 Z" />
       </symbol>
     </defs>
   </svg>
 
-  <!-- Scattered Dark Green Gorilla Paw Spots -->
-  <svg class="paw-spot paw-1"><use href="#gorilla-paw"></use></svg>
-  <svg class="paw-spot paw-2"><use href="#gorilla-paw"></use></svg>
-  <svg class="paw-spot paw-3"><use href="#gorilla-paw"></use></svg>
-  <svg class="paw-spot paw-4"><use href="#gorilla-paw"></use></svg>
-  <svg class="paw-spot paw-5"><use href="#gorilla-paw"></use></svg>
+  <!-- Scattered Dark Green Gorilla Tag Hands -->
+  <svg class="paw-spot paw-1"><use href="#gorilla-hand"></use></svg>
+  <svg class="paw-spot paw-2"><use href="#gorilla-hand"></use></svg>
+  <svg class="paw-spot paw-3"><use href="#gorilla-hand"></use></svg>
+  <svg class="paw-spot paw-4"><use href="#gorilla-hand"></use></svg>
+  <svg class="paw-spot paw-5"><use href="#gorilla-hand"></use></svg>
 
   <!-- Top Header -->
   <header>
@@ -322,7 +322,6 @@
 
     <!-- Center Box: Uploadable Video Player -->
     <section class="card video-card">
-      <!-- Upload your video to GitHub and name it "video.mp4" (or update the src below) -->
       <video controls playsinline preload="metadata">
         <source src="video.mp4" type="video/mp4" />
         Your browser does not support the video tag.
@@ -344,8 +343,6 @@
     // Leave empty ("") to show "No news available at the moment"
     // ==========================================
     const latestNews = ""; 
-    // Example with news:
-    // const latestNews = "New update dropping this Friday! Stay tuned.";
 
     const newsContainer = document.getElementById("news-content");
     if (latestNews.trim() === "") {
@@ -362,3 +359,18 @@
       const now = new Date();
 
       const timeOptions = {
+        timeZone: "Europe/London",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true
+      };
+      const ukTime = new Intl.DateTimeFormat("en-GB", timeOptions).format(now).toUpperCase();
+      document.getElementById("uk-clock").textContent = ukTime;
+
+      const dateOptions = {
+        timeZone: "Europe/London",
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      };
