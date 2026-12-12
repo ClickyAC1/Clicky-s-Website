@@ -12,11 +12,13 @@
     :root {
       --bg-green: #145e14;
       --card-green: #0f4c0f;
+      --sidebar-green: #0d460d;
       --border-green: #093509;
       --paw-green: #093509;
       --pink-accent: #ff2eb8;
       --yellow-news: #ffbe0b;
       --text-light: #eaffea;
+      --menu-link-green: #a8f0a8;
     }
 
     * {
@@ -28,7 +30,7 @@
     body {
       background-color: var(--bg-green);
       color: var(--text-light);
-      font-family: 'Permanent Marker', cursive;
+      font-family: 'Permanent Marker', cursive, sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
@@ -58,7 +60,7 @@
       align-items: center;
       justify-content: space-between;
       position: relative;
-      z-index: 10;
+      z-index: 30;
       margin-bottom: 40px;
     }
 
@@ -86,6 +88,11 @@
     #today-date {
       color: var(--pink-accent);
       text-shadow: 1px 1px 0 #4d0033;
+    }
+
+    /* Menu Wrapper Positioned Under Top-Right Button */
+    .menu-wrapper {
+      position: relative;
     }
 
     .hamburger-btn {
@@ -128,15 +135,84 @@
       transform: translateY(-10px) rotate(-45deg);
     }
 
+    /* Tall Dark Green Sidebar Directly Under the 3-Line Button */
+    .sidebar-menu {
+      position: absolute;
+      top: 68px;
+      right: 0;
+      width: 230px;
+      min-height: 430px;
+      background-color: var(--sidebar-green);
+      border: 3px solid var(--border-green);
+      border-radius: 14px;
+      padding: 48px 32px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 40;
+      opacity: 0;
+      transform: translateY(-16px) scaleY(0.92);
+      transform-origin: top right;
+      pointer-events: none;
+      visibility: hidden;
+      transition:
+        opacity 0.28s ease,
+        transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
+        visibility 0.28s ease;
+    }
+
+    .sidebar-menu.open {
+      opacity: 1;
+      transform: translateY(0) scaleY(1);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .sidebar-menu a {
+      font-family: 'Comic Neue', 'Comic Sans MS', cursive, sans-serif;
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--menu-link-green);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      display: block;
+      padding: 6px 8px;
+      border-radius: 8px;
+      opacity: 0;
+      transform: translateX(14px);
+      transition:
+        transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.25s ease,
+        color 0.15s ease;
+    }
+
+    .sidebar-menu.open a {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .sidebar-menu.open a:nth-child(1) { transition-delay: 0.04s; }
+    .sidebar-menu.open a:nth-child(2) { transition-delay: 0.09s; }
+    .sidebar-menu.open a:nth-child(3) { transition-delay: 0.14s; }
+    .sidebar-menu.open a:nth-child(4) { transition-delay: 0.19s; }
+
+    .sidebar-menu a:hover {
+      color: var(--yellow-news);
+      transform: translateX(6px);
+      transition-delay: 0s;
+    }
+
+    /* Main Content Layout (News Left + Video Center/Right) */
     main {
       position: relative;
       z-index: 5;
       display: grid;
-      grid-template-columns: 1fr 1.4fr 1fr;
-      gap: 32px;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 36px;
       align-items: center;
       flex: 1;
-      max-width: 1250px;
+      max-width: 1180px;
       width: 100%;
       margin: 0 auto;
     }
@@ -147,13 +223,12 @@
       border-radius: 16px;
       padding: 24px;
       box-shadow: 0 6px 0 var(--border-green);
-      min-height: 280px;
+      min-height: 310px;
       display: flex;
       flex-direction: column;
     }
 
     .news-card {
-      min-height: 310px;
       justify-content: flex-start;
     }
 
@@ -183,7 +258,6 @@
     }
 
     .video-card {
-      min-height: 290px;
       padding: 16px;
       align-items: center;
       justify-content: center;
@@ -191,7 +265,7 @@
 
     .video-card video {
       width: 100%;
-      max-height: 320px;
+      max-height: 350px;
       border-radius: 12px;
       border: 3px solid var(--border-green);
       background-color: #051f05;
@@ -199,64 +273,12 @@
       object-fit: cover;
     }
 
-    .nav-card {
-      justify-content: center;
-      gap: 12px;
-      opacity: 0;
-      transform: translateX(45px) scale(0.92);
-      pointer-events: none;
-      visibility: hidden;
-      transition:
-        opacity 0.35s ease,
-        transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-        visibility 0.35s ease;
-    }
-
-    .nav-card.open {
-      opacity: 1;
-      transform: translateX(0) scale(1);
-      pointer-events: auto;
-      visibility: visible;
-    }
-
-    .nav-card a {
-      color: #a8f0a8;
-      text-decoration: none;
-      font-size: 1.65rem;
-      padding: 8px 14px;
-      border-radius: 10px;
-      opacity: 0;
-      transform: translateX(20px);
-      transition:
-        transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
-        opacity 0.3s ease,
-        color 0.15s ease,
-        background-color 0.15s ease;
-    }
-
-    .nav-card.open a {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    .nav-card.open a:nth-child(1) { transition-delay: 0.05s; }
-    .nav-card.open a:nth-child(2) { transition-delay: 0.11s; }
-    .nav-card.open a:nth-child(3) { transition-delay: 0.17s; }
-    .nav-card.open a:nth-child(4) { transition-delay: 0.23s; }
-
-    .nav-card a:hover {
-      color: var(--yellow-news);
-      background-color: rgba(9, 53, 9, 0.65);
-      transform: translateX(8px) scale(1.03);
-      transition-delay: 0s;
-    }
-
     @media (max-width: 850px) {
       main {
         grid-template-columns: 1fr;
       }
-      .news-card, .video-card, .card {
-        min-height: 180px;
+      .news-card, .video-card {
+        min-height: 220px;
       }
     }
   </style>
@@ -291,11 +313,20 @@
       <div class="pill-box" id="today-date">Loading date...</div>
     </div>
 
-    <button class="hamburger-btn" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+    <div class="menu-wrapper">
+      <button type="button" class="hamburger-btn" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="sidebar-menu" id="sidebar-menu">
+        <a href="socials.html">Socials</a>
+        <a href="news.html">News</a>
+        <a href="index.html">Home</a>
+        <a href="reviews.html">Reviews</a>
+      </nav>
+    </div>
   </header>
 
   <main>
@@ -310,13 +341,6 @@
         Your browser does not support the video tag.
       </video>
     </section>
-
-    <nav class="card nav-card" id="nav-card">
-      <a href="socials.html">Socials</a>
-      <a href="news.html">News</a>
-      <a href="index.html">Home</a>
-      <a href="reviews.html">Reviews</a>
-    </nav>
   </main>
 
   <script>
@@ -348,29 +372,3 @@
         month: "short",
         year: "numeric"
       }).format(now);
-      document.getElementById("today-date").textContent = ukDate;
-    }
-
-    updateUKDateTime();
-    setInterval(updateUKDateTime, 1000);
-
-    const menuToggle = document.getElementById("menu-toggle");
-    const navCard = document.getElementById("nav-card");
-
-    menuToggle.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const isOpen = navCard.classList.toggle("open");
-      menuToggle.classList.toggle("active", isOpen);
-      menuToggle.setAttribute("aria-expanded", isOpen);
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!navCard.contains(e.target) && !menuToggle.contains(e.target)) {
-        navCard.classList.remove("open");
-        menuToggle.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-      }
-    });
-  </script>
-</body>
-</html>
