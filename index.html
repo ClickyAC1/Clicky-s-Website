@@ -91,11 +91,7 @@
       text-shadow: 1px 1px 0 #4d0033;
     }
 
-    /* Hamburger & Dropdown Menu */
-    .menu-wrapper {
-      position: relative;
-    }
-
+    /* Hamburger Button with Morph Animation */
     .hamburger-btn {
       background-color: var(--card-green);
       border: 3px solid var(--border-green);
@@ -109,12 +105,12 @@
       gap: 6px;
       cursor: pointer;
       box-shadow: 0 4px 0 var(--border-green);
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
     }
 
     .hamburger-btn:hover {
       background-color: #176b17;
-      transform: translateY(-2px);
+      transform: scale(1.06);
     }
 
     .hamburger-btn span {
@@ -123,43 +119,20 @@
       height: 4px;
       background-color: var(--text-light);
       border-radius: 4px;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
     }
 
-    .dropdown-menu {
-      position: absolute;
-      top: 66px;
-      right: 0;
-      background-color: var(--card-green);
-      border: 3px solid var(--border-green);
-      border-radius: 18px;
-      padding: 12px;
-      min-width: 190px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      z-index: 20;
+    .hamburger-btn.active span:nth-child(1) {
+      transform: translateY(10px) rotate(45deg);
+    }
+    .hamburger-btn.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger-btn.active span:nth-child(3) {
+      transform: translateY(-10px) rotate(-45deg);
     }
 
-    .dropdown-menu.open {
-      display: flex;
-    }
-
-    .dropdown-menu a {
-      color: var(--text-light);
-      text-decoration: none;
-      font-size: 1.35rem;
-      padding: 8px 14px;
-      border-radius: 10px;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .dropdown-menu a:hover {
-      background-color: var(--bg-green);
-      color: var(--yellow-news);
-    }
-
-    /* Main Content Layout (3 Columns matching sketch) */
+    /* Main Content Layout (3 Columns) */
     main {
       position: relative;
       z-index: 5;
@@ -174,45 +147,50 @@
     }
 
     .card {
-      background-color: rgba(15, 76, 15, 0.85);
+      background-color: rgba(15, 76, 15, 0.88);
       border: 3px solid var(--border-green);
       border-radius: 16px;
       padding: 24px;
       box-shadow: 0 6px 0 var(--border-green);
-      min-height: 260px;
+      min-height: 280px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
     }
 
-    /* Left Card: Yellow News */
+    /* Left Card: Yellow News (Title pinned at top) */
     .news-card {
       min-height: 310px;
+      justify-content: flex-start;
     }
 
     .news-title {
       color: var(--yellow-news);
-      font-size: 1.4rem;
-      margin-bottom: 12px;
-      border-bottom: 2px dashed rgba(255, 190, 11, 0.4);
-      padding-bottom: 6px;
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+      border-bottom: 2px dashed rgba(255, 190, 11, 0.45);
+      padding-bottom: 8px;
+      width: 100%;
     }
 
     #news-content {
       color: var(--yellow-news);
       font-size: 1.35rem;
       line-height: 1.5;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
     }
 
     .no-news {
-      opacity: 0.85;
+      opacity: 0.9;
       text-align: center;
-      margin: auto 0;
+      justify-content: center;
+      align-items: center;
     }
 
     /* Center Card: Video Player */
     .video-card {
-      min-height: 280px;
+      min-height: 290px;
       padding: 16px;
       align-items: center;
       justify-content: center;
@@ -228,26 +206,58 @@
       object-fit: cover;
     }
 
-    /* Right Card: Navigation Box (Socials, News, Home, Reviews) */
+    /* Right Card: Animated Menu Box (Hidden until 3 lines clicked) */
     .nav-card {
-      display: flex;
-      flex-direction: column;
+      justify-content: center;
       gap: 12px;
+      opacity: 0;
+      transform: translateX(45px) scale(0.92);
+      pointer-events: none;
+      visibility: hidden;
+      transition:
+        opacity 0.35s ease,
+        transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+        visibility 0.35s ease;
+    }
+
+    .nav-card.open {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+      visibility: visible;
     }
 
     .nav-card a {
       color: #a8f0a8;
       text-decoration: none;
-      font-size: 1.6rem;
-      padding: 6px 12px;
+      font-size: 1.65rem;
+      padding: 8px 14px;
       border-radius: 10px;
-      transition: transform 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+      opacity: 0;
+      transform: translateX(20px);
+      transition:
+        transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.3s ease,
+        color 0.15s ease,
+        background-color 0.15s ease;
     }
+
+    .nav-card.open a {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Staggered pop-in for each menu link */
+    .nav-card.open a:nth-child(1) { transition-delay: 0.05s; }
+    .nav-card.open a:nth-child(2) { transition-delay: 0.11s; }
+    .nav-card.open a:nth-child(3) { transition-delay: 0.17s; }
+    .nav-card.open a:nth-child(4) { transition-delay: 0.23s; }
 
     .nav-card a:hover {
       color: var(--yellow-news);
-      background-color: rgba(9, 53, 9, 0.6);
-      transform: translateX(6px);
+      background-color: rgba(9, 53, 9, 0.65);
+      transform: translateX(8px) scale(1.03);
+      transition-delay: 0s;
     }
 
     /* Responsive adjustments for smaller screens */
@@ -263,7 +273,7 @@
 </head>
 <body>
 
-  <!-- Custom SVG Gorilla Tag 3-Fingered Mitten Hand (Matches Reference Image) -->
+  <!-- Custom SVG Gorilla Tag 3-Fingered Mitten Hand -->
   <svg width="0" height="0" style="position:absolute;">
     <defs>
       <symbol id="gorilla-hand" viewBox="0 0 110 125">
@@ -296,20 +306,12 @@
       <div class="pill-box" id="today-date">Loading date...</div>
     </div>
 
-    <!-- Top Right Menu Icon + Dropdown -->
-    <div class="menu-wrapper">
-      <button class="hamburger-btn" id="menu-toggle" aria-label="Toggle Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <nav class="dropdown-menu" id="dropdown-menu">
-        <a href="socials.html">Socials</a>
-        <a href="news.html">News</a>
-        <a href="index.html">Home</a>
-        <a href="reviews.html">Reviews</a>
-      </nav>
-    </div>
+    <!-- Top Right 3-Line Menu Button -->
+    <button class="hamburger-btn" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </header>
 
   <!-- Main 3-Box Layout -->
@@ -328,8 +330,8 @@
       </video>
     </section>
 
-    <!-- Right Box: Quick Links -->
-    <nav class="card nav-card">
+    <!-- Right Box: Animated Navigation Card (Opens when 3 lines clicked) -->
+    <nav class="card nav-card" id="nav-card">
       <a href="socials.html">Socials</a>
       <a href="news.html">News</a>
       <a href="index.html">Home</a>
@@ -342,7 +344,7 @@
     // 1. EDIT YOUR NEWS HERE
     // Leave empty ("") to show "No news available at the moment"
     // ==========================================
-    const latestNews = ""; 
+    const latestNews = "";
 
     const newsContainer = document.getElementById("news-content");
     if (latestNews.trim() === "") {
@@ -362,15 +364,3 @@
         timeZone: "Europe/London",
         hour: "numeric",
         minute: "2-digit",
-        hour12: true
-      };
-      const ukTime = new Intl.DateTimeFormat("en-GB", timeOptions).format(now).toUpperCase();
-      document.getElementById("uk-clock").textContent = ukTime;
-
-      const dateOptions = {
-        timeZone: "Europe/London",
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-        year: "numeric"
-      };
