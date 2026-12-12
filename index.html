@@ -4,305 +4,122 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Home</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg-green: #145e14;
-      --card-green: #0f4c0f;
-      --sidebar-green: #0d460d;
-      --border-green: #093509;
-      --paw-green: #093509;
-      --pink-accent: #ff2eb8;
-      --yellow-news: #ffbe0b;
-      --text-light: #eaffea;
-      --menu-link-green: #a8f0a8;
+      --bg: #145e14;
+      --card: #0f4c0f;
+      --side: #0d460d;
+      --border: #093509;
+      --pink: #ff2eb8;
+      --yellow: #ffbe0b;
+      --light: #a8f0a8;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: var(--bg-green);
-      color: var(--text-light);
+      background: var(--bg);
+      color: #eaffea;
       font-family: 'Permanent Marker', cursive, sans-serif;
       min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
       padding: 24px 32px;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
+    .paw { position: fixed; width: 110px; height: 125px; fill: var(--border); opacity: 0.78; pointer-events: none; z-index: 0; }
+    .p1 { top: 17%; left: 9%; transform: rotate(-20deg); }
+    .p2 { top: 9%; right: 15%; transform: rotate(22deg) scale(0.85); }
+    .p3 { top: 55%; left: 36%; transform: rotate(-12deg) scale(0.95); }
+    .p4 { bottom: 8%; left: 50%; transform: rotate(28deg) scale(1.08); }
+    .p5 { bottom: 15%; right: 17%; transform: rotate(-30deg) scale(0.9); }
 
-    .paw-spot {
-      position: fixed;
-      width: 110px;
-      height: 125px;
-      fill: var(--paw-green);
-      opacity: 0.78;
-      pointer-events: none;
-      z-index: 0;
+    header { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 30; margin-bottom: 40px; }
+    .top-left { display: flex; gap: 20px; flex-wrap: wrap; }
+    .pill {
+      background: var(--card); border: 3px solid var(--border); border-radius: 50px;
+      padding: 10px 26px; font-size: 1.5rem; box-shadow: 0 4px 0 var(--border);
     }
+    #uk-clock { color: var(--light); }
+    #today-date { color: var(--pink); text-shadow: 1px 1px 0 #4d0033; }
 
-    .paw-1 { top: 17%; left: 9%; transform: rotate(-20deg); }
-    .paw-2 { top: 9%; right: 15%; transform: rotate(22deg) scale(0.85); }
-    .paw-3 { top: 55%; left: 36%; transform: rotate(-12deg) scale(0.95); }
-    .paw-4 { bottom: 8%; left: 50%; transform: rotate(28deg) scale(1.08); }
-    .paw-5 { bottom: 15%; right: 17%; transform: rotate(-30deg) scale(0.9); }
+    .menu-wrap { position: relative; }
+    .btn {
+      background: var(--card); border: 3px solid var(--border); border-radius: 14px;
+      width: 54px; height: 54px; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; gap: 6px; cursor: pointer;
+      box-shadow: 0 4px 0 var(--border); transition: transform 0.2s;
+    }
+    .btn:hover { background: #176b17; transform: scale(1.06); }
+    .btn span { display: block; width: 28px; height: 4px; background: #eaffea; border-radius: 4px; transition: 0.3s; }
+    .btn.active span:nth-child(1) { transform: translateY(10px) rotate(45deg); }
+    .btn.active span:nth-child(2) { opacity: 0; }
+    .btn.active span:nth-child(3) { transform: translateY(-10px) rotate(-45deg); }
 
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: relative;
-      z-index: 30;
-      margin-bottom: 40px;
+    .sidebar {
+      position: absolute; top: 68px; right: 0; width: 230px; min-height: 420px;
+      background: var(--side); border: 3px solid var(--border); border-radius: 14px;
+      padding: 44px 32px; box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+      display: flex; flex-direction: column; justify-content: space-between; z-index: 40;
+      opacity: 0; transform: translateY(-16px) scaleY(0.92); transform-origin: top right;
+      pointer-events: none; visibility: hidden;
+      transition: opacity 0.28s ease, transform 0.38s cubic-bezier(0.34,1.56,0.64,1), visibility 0.28s;
     }
-
-    .top-left-group {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
+    .sidebar.open { opacity: 1; transform: translateY(0) scaleY(1); pointer-events: auto; visibility: visible; }
+    .sidebar a {
+      font-family: 'Comic Neue', 'Comic Sans MS', cursive, sans-serif; font-weight: 700;
+      font-size: 2rem; color: var(--light); text-decoration: none; display: block; padding: 6px 8px;
+      opacity: 0; transform: translateX(14px); transition: 0.28s cubic-bezier(0.34,1.56,0.64,1);
     }
-
-    .pill-box {
-      background-color: var(--card-green);
-      border: 3px solid var(--border-green);
-      border-radius: 50px;
-      padding: 10px 26px;
-      font-size: 1.5rem;
-      letter-spacing: 1px;
-      box-shadow: 0 4px 0 var(--border-green);
-    }
-
-    #uk-clock {
-      color: #a8f0a8;
-    }
-
-    #today-date {
-      color: var(--pink-accent);
-      text-shadow: 1px 1px 0 #4d0033;
-    }
-
-    .menu-wrapper {
-      position: relative;
-    }
-
-    .hamburger-btn {
-      background-color: var(--card-green);
-      border: 3px solid var(--border-green);
-      border-radius: 14px;
-      width: 54px;
-      height: 54px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      box-shadow: 0 4px 0 var(--border-green);
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
-    }
-
-    .hamburger-btn:hover {
-      background-color: #176b17;
-      transform: scale(1.06);
-    }
-
-    .hamburger-btn span {
-      display: block;
-      width: 28px;
-      height: 4px;
-      background-color: var(--text-light);
-      border-radius: 4px;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
-    }
-
-    .hamburger-btn.active span:nth-child(1) {
-      transform: translateY(10px) rotate(45deg);
-    }
-    .hamburger-btn.active span:nth-child(2) {
-      opacity: 0;
-    }
-    .hamburger-btn.active span:nth-child(3) {
-      transform: translateY(-10px) rotate(-45deg);
-    }
-
-    .sidebar-menu {
-      position: absolute;
-      top: 68px;
-      right: 0;
-      width: 230px;
-      min-height: 430px;
-      background-color: var(--sidebar-green);
-      border: 3px solid var(--border-green);
-      border-radius: 14px;
-      padding: 48px 32px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      z-index: 40;
-      opacity: 0;
-      transform: translateY(-16px) scaleY(0.92);
-      transform-origin: top right;
-      pointer-events: none;
-      visibility: hidden;
-      transition: opacity 0.28s ease, transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0.28s ease;
-    }
-
-    .sidebar-menu.open {
-      opacity: 1;
-      transform: translateY(0) scaleY(1);
-      pointer-events: auto;
-      visibility: visible;
-    }
-
-    .sidebar-menu a {
-      font-family: 'Comic Neue', 'Comic Sans MS', cursive, sans-serif;
-      font-weight: 700;
-      font-size: 2rem;
-      color: var(--menu-link-green);
-      text-decoration: none;
-      letter-spacing: 0.5px;
-      display: block;
-      padding: 6px 8px;
-      border-radius: 8px;
-      opacity: 0;
-      transform: translateX(14px);
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease, color 0.15s ease;
-    }
-
-    .sidebar-menu.open a {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    .sidebar-menu.open a:nth-child(1) { transition-delay: 0.04s; }
-    .sidebar-menu.open a:nth-child(2) { transition-delay: 0.09s; }
-    .sidebar-menu.open a:nth-child(3) { transition-delay: 0.14s; }
-    .sidebar-menu.open a:nth-child(4) { transition-delay: 0.19s; }
-
-    .sidebar-menu a:hover {
-      color: var(--yellow-news);
-      transform: translateX(6px);
-      transition-delay: 0s;
-    }
+    .sidebar.open a { opacity: 1; transform: translateX(0); }
+    .sidebar.open a:nth-child(1) { transition-delay: 0.04s; }
+    .sidebar.open a:nth-child(2) { transition-delay: 0.09s; }
+    .sidebar.open a:nth-child(3) { transition-delay: 0.14s; }
+    .sidebar.open a:nth-child(4) { transition-delay: 0.19s; }
+    .sidebar a:hover { color: var(--yellow); transform: translateX(6px); transition-delay: 0s; }
 
     main {
-      position: relative;
-      z-index: 5;
-      display: grid;
-      grid-template-columns: 1fr 1.6fr;
-      gap: 36px;
-      align-items: center;
-      flex: 1;
-      max-width: 1180px;
-      width: 100%;
-      margin: 0 auto;
+      position: relative; z-index: 5; display: grid; grid-template-columns: 1fr 1.6fr;
+      gap: 36px; align-items: center; flex: 1; max-width: 1180px; width: 100%; margin: 0 auto;
     }
-
     .card {
-      background-color: rgba(15, 76, 15, 0.88);
-      border: 3px solid var(--border-green);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 6px 0 var(--border-green);
-      min-height: 310px;
-      display: flex;
-      flex-direction: column;
+      background: rgba(15, 76, 15, 0.88); border: 3px solid var(--border); border-radius: 16px;
+      padding: 24px; box-shadow: 0 6px 0 var(--border); min-height: 310px; display: flex; flex-direction: column;
     }
-
-    .news-card {
-      justify-content: flex-start;
-    }
-
+    .news-card { justify-content: flex-start; }
     .news-title {
-      color: var(--yellow-news);
-      font-size: 1.5rem;
-      margin-bottom: 14px;
-      border-bottom: 2px dashed rgba(255, 190, 11, 0.45);
-      padding-bottom: 8px;
-      width: 100%;
+      color: var(--yellow); font-size: 1.5rem; margin-bottom: 14px;
+      border-bottom: 2px dashed rgba(255,190,11,0.45); padding-bottom: 8px;
     }
+    #news-content { color: var(--yellow); font-size: 1.35rem; line-height: 1.5; flex: 1; display: flex; flex-direction: column; }
+    .no-news { opacity: 0.9; text-align: center; justify-content: center; align-items: center; }
 
-    #news-content {
-      color: var(--yellow-news);
-      font-size: 1.35rem;
-      line-height: 1.5;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .no-news {
-      opacity: 0.9;
-      text-align: center;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .video-card {
-      padding: 16px;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .video-card video {
-      width: 100%;
-      max-height: 350px;
-      border-radius: 12px;
-      border: 3px solid var(--border-green);
-      background-color: #051f05;
-      display: block;
-      object-fit: cover;
-    }
-
-    @media (max-width: 850px) {
-      main {
-        grid-template-columns: 1fr;
-      }
-      .news-card, .video-card {
-        min-height: 220px;
-      }
-    }
+    .video-card { padding: 16px; align-items: center; justify-content: center; }
+    .video-card video { width: 100%; max-height: 350px; border-radius: 12px; border: 3px solid var(--border); background: #051f05; }
+    @media (max-width: 850px) { main { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-
-  <svg width="0" height="0" style="position:absolute;">
+  <svg width="0" height="0" style="position:absolute">
     <defs>
-      <symbol id="gorilla-hand" viewBox="0 0 110 125">
-        <path d="M 38 118 C 15 117, 5 95, 8 68 C 3 56, 1 43, 6 39 C 12 35, 22 46, 28 53 C 36 33, 52 7, 62 6 C 71 6, 71 19, 58 51 C 72 30, 89 15, 97 19 C 105 24, 96 42, 79 67 C 82 88, 66 119, 38 118 Z" />
+      <symbol id="hand" viewBox="0 0 110 125">
+        <path d="M 38 118 C 15 117, 5 95, 8 68 C 3 56, 1 43, 6 39 C 12 35, 22 46, 28 53 C 36 33, 52 7, 62 6 C 71 6, 71 19, 58 51 C 72 30, 89 15, 97 19 C 105 24, 96 42, 79 67 C 82 88, 66 119, 38 118 Z"/>
       </symbol>
     </defs>
   </svg>
-
-  <svg class="paw-spot paw-1"><use href="#gorilla-hand"></use></svg>
-  <svg class="paw-spot paw-2"><use href="#gorilla-hand"></use></svg>
-  <svg class="paw-spot paw-3"><use href="#gorilla-hand"></use></svg>
-  <svg class="paw-spot paw-4"><use href="#gorilla-hand"></use></svg>
-  <svg class="paw-spot paw-5"><use href="#gorilla-hand"></use></svg>
+  <svg class="paw p1"><use href="#hand"/></svg>
+  <svg class="paw p2"><use href="#hand"/></svg>
+  <svg class="paw p3"><use href="#hand"/></svg>
+  <svg class="paw p4"><use href="#hand"/></svg>
+  <svg class="paw p5"><use href="#hand"/></svg>
 
   <header>
-    <div class="top-left-group">
-      <div class="pill-box" id="uk-clock">--:-- --</div>
-      <div class="pill-box" id="today-date">Loading date...</div>
+    <div class="top-left">
+      <div class="pill" id="uk-clock">--:-- --</div>
+      <div class="pill" id="today-date">Loading...</div>
     </div>
-
-    <div class="menu-wrapper">
-      <button type="button" class="hamburger-btn" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav class="sidebar-menu" id="sidebar-menu">
+    <div class="menu-wrap">
+      <button type="button" class="btn" id="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+      <nav class="sidebar" id="sidebar">
         <a href="socials.html">Socials</a>
         <a href="news.html">News</a>
         <a href="index.html">Home</a>
@@ -316,42 +133,41 @@
       <div class="news-title">LATEST NEWS</div>
       <div id="news-content"></div>
     </section>
-
     <section class="card video-card">
-      <video controls playsinline preload="metadata">
-        <source src="video.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
+      <video controls playsinline preload="metadata"><source src="video.mp4" type="video/mp4"></video>
     </section>
   </main>
 
   <script>
-    const latestNews = "";
+    const news = "";
     const newsEl = document.getElementById("news-content");
-    newsEl.textContent = latestNews.trim() || "No news available at the moment";
-    if (!latestNews.trim()) newsEl.classList.add("no-news");
+    newsEl.textContent = news.trim() || "No news available at the moment";
+    if (!news.trim()) newsEl.classList.add("no-news");
 
-    function updateUK() {
+    function tick() {
       const now = new Date();
-      document.getElementById("uk-clock").textContent = new Intl.DateTimeFormat("en-GB", {
+      document.getElementById("uk-clock").textContent = now.toLocaleTimeString("en-GB", {
         timeZone: "Europe/London", hour: "numeric", minute: "2-digit", hour12: true
-      }).format(now).toUpperCase();
-      document.getElementById("today-date").textContent = new Intl.DateTimeFormat("en-GB", {
+      }).toUpperCase();
+      document.getElementById("today-date").textContent = now.toLocaleDateString("en-GB", {
         timeZone: "Europe/London", weekday: "short", day: "numeric", month: "short", year: "numeric"
-      }).format(now);
+      });
     }
-    updateUK();
-    setInterval(updateUK, 1000);
+    tick();
+    setInterval(tick, 1000);
 
-    const btn = document.getElementById("menu-toggle");
-    const menu = document.getElementById("sidebar-menu");
+    const btn = document.getElementById("menu-btn");
+    const side = document.getElementById("sidebar");
     btn.onclick = (e) => {
       e.stopPropagation();
-      const open = menu.classList.toggle("open");
-      btn.classList.toggle("active", open);
-      btn.setAttribute("aria-expanded", String(open));
+      btn.classList.toggle("active", side.classList.toggle("open"));
     };
     document.onclick = (e) => {
-      if (!menu.contains(e.target) && !btn.contains(e.target)) {
-        menu.classList.remove("open");
+      if (!side.contains(e.target) && !btn.contains(e.target)) {
+        side.classList.remove("open");
         btn.classList.remove("active");
+      }
+    };
+  </script>
+</body>
+</html>
