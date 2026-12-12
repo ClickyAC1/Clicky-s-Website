@@ -327,41 +327,31 @@
 
   <script>
     const latestNews = "";
+    const newsEl = document.getElementById("news-content");
+    newsEl.textContent = latestNews.trim() || "No news available at the moment";
+    if (!latestNews.trim()) newsEl.classList.add("no-news");
 
-    const newsContainer = document.getElementById("news-content");
-    if (latestNews.trim() === "") {
-      newsContainer.textContent = "No news available at the moment";
-      newsContainer.classList.add("no-news");
-    } else {
-      newsContainer.textContent = latestNews;
-    }
-
-    function updateUKDateTime() {
+    function updateUK() {
       const now = new Date();
-      const ukTime = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Europe/London",
-        hour: "numeric",
-        minute: "2-digit",
-        hour12: true
+      document.getElementById("uk-clock").textContent = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/London", hour: "numeric", minute: "2-digit", hour12: true
       }).format(now).toUpperCase();
-      document.getElementById("uk-clock").textContent = ukTime;
-
-      const ukDate = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Europe/London",
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-        year: "numeric"
+      document.getElementById("today-date").textContent = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/London", weekday: "short", day: "numeric", month: "short", year: "numeric"
       }).format(now);
-      document.getElementById("today-date").textContent = ukDate;
     }
+    updateUK();
+    setInterval(updateUK, 1000);
 
-    updateUKDateTime();
-    setInterval(updateUKDateTime, 1000);
-
-    const menuToggle = document.getElementById("menu-toggle");
-    const sidebarMenu = document.getElementById("sidebar-menu");
-
-    menuToggle.addEventListener("click", function (e) {
+    const btn = document.getElementById("menu-toggle");
+    const menu = document.getElementById("sidebar-menu");
+    btn.onclick = (e) => {
       e.stopPropagation();
-      const isOpen = sidebarMenu.classList.toggle("open");
+      const open = menu.classList.toggle("open");
+      btn.classList.toggle("active", open);
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    document.onclick = (e) => {
+      if (!menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.classList.remove("open");
+        btn.classList.remove("active");
