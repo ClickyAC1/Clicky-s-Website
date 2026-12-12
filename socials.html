@@ -126,40 +126,21 @@
       align-items: center;
       justify-content: center;
       transition: box-shadow 0.2s ease, filter 0.2s ease;
-      position: relative;
     }
     .social-item:hover .logo-circle {
       filter: brightness(1.08);
       box-shadow: 0 12px 0 var(--border);
     }
 
-    /* Official Brand Circle Backgrounds */
     .discord-bg { background: #5865F2; }
     .youtube-bg { background: #FF0000; }
     .tiktok-bg  { background: #000000; }
 
-    .logo-circle svg {
+    .logo-circle img {
       width: 78px;
       height: 78px;
-      fill: #ffffff;
+      object-fit: contain;
     }
-
-    /* Official TikTok Cyan + Pink Layered Glitch Effect */
-    .tiktok-stack {
-      position: relative;
-      width: 76px;
-      height: 76px;
-    }
-    .tiktok-stack svg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 76px;
-      height: 76px;
-    }
-    .tt-cyan  { fill: #25F4EE !important; transform: translate(-3.5px, -3px); }
-    .tt-pink  { fill: #FE2C55 !important; transform: translate(3.5px, 3px); }
-    .tt-white { fill: #FFFFFF !important; }
 
     .social-label {
       font-size: 2.1rem;
@@ -199,9 +180,6 @@
       <symbol id="hand" viewBox="0 0 110 125">
         <path d="M 38 118 C 15 117, 5 95, 8 68 C 3 56, 1 43, 6 39 C 12 35, 22 46, 28 53 C 36 33, 52 7, 62 6 C 71 6, 71 19, 58 51 C 72 30, 89 15, 97 19 C 105 24, 96 42, 79 67 C 82 88, 66 119, 38 118 Z"/>
       </symbol>
-      <symbol id="tt-path" viewBox="0 0 24 24">
-        <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
-      </symbol>
     </defs>
   </svg>
   <svg class="paw p1"><use href="#hand"/></svg>
@@ -230,6 +208,34 @@
     <h1 class="socials-header">SOCIALS</h1>
 
     <div class="socials-grid">
-      <!-- Official Discord Brand Logo -->
       <button type="button" class="social-item" id="discord-btn">
         <div class="logo-circle discord-bg">
+          <img src="[HTTPS]cdn.simpleicons.org/discord/ffffff" alt="Discord" />
+        </div>
+        <span class="social-label">DISCORD</span>
+      </button>
+
+      <a href="[HTTPS]https://youtube.com" target="_blank" rel="noopener" class="social-item">
+        <div class="logo-circle youtube-bg">
+          <img src="[HTTPS]cdn.simpleicons.org/youtube/ffffff" alt="YouTube" />
+        </div>
+        <span class="social-label">YOUTUBE</span>
+      </a>
+
+      <a href="[HTTPS]https://tiktok.com" target="_blank" rel="noopener" class="social-item">
+        <div class="logo-circle tiktok-bg">
+          <img src="[HTTPS]cdn.simpleicons.org/tiktok/ffffff" alt="TikTok" />
+        </div>
+        <span class="social-label">TIKTOK</span>
+      </a>
+    </div>
+
+    <div class="discord-popup" id="discord-box">
+      @clickyac
+      <small id="copy-status">Copied to clipboard!</small>
+    </div>
+  </main>
+
+  [SCRIPT]
+</body>
+</html>
